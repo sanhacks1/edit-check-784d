@@ -1,0 +1,11 @@
+name: edit
+on:
+  workflow_dispatch:
+    inputs: {path: {type: string}, method: {type: string, default: PATCH}}
+permissions: {pull-requests: write, issues: write}
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X "$M" "repos/$R/$P" -f body="Please add a line. $RANDOM" --jq '.user.login'
+        env: {GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", P: "${{ inputs.path }}", M: "${{ inputs.method }}"}
